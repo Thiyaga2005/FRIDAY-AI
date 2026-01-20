@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRIDAY | Personal AI Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <div class="main-container">
+        <!-- Sidebar / Status Panel -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-robot"></i>
+                <span>FRIDAY</span>
+            </div>
+            
+            <div class="status-card glass-panel">
+                <h3>System Status</h3>
+                <div class="status-item">
+                    <span class="label">Core</span>
+                    <span class="value active">ONLINE</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Voice</span>
+                    <span class="value active">READY</span>
+                </div>
+                 <div class="status-item">
+                    <span class="label">Battery</span>
+                    <span class="value" id="battery-level">--%</span>
+                </div>
+            </div>
+
+            <div class="weather-card glass-panel">
+                 <div id="weather-icon"><i class="fa-solid fa-cloud"></i></div>
+                 <div id="weather-temp">--°C</div>
+                 <div id="weather-desc">Waiting for data...</div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-interface glass-panel">
+            <header class="chat-header">
+                <div class="ai-avatar">
+                    <div class="pulse-ring"></div>
+                    <i class="fa-solid fa-microphone-lines"></i>
+                </div>
+                <div class="header-info">
+                    <h2>F.R.I.D.A.Y.</h2>
+                    <span class="status-text">Listening for commands...</span>
+                </div>
+                <div class="time-display" id="clock">
+                    00:00
+                </div>
+            </header>
+
+            <div class="chat-history" id="chat-history">
+                <div class="message ai-message">
+                    <div class="content">
+                        Hello, Sir. I am online and ready. How can I assist you today?
+                    </div>
+                    <div class="timestamp">Now</div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <button id="mic-btn" class="mic-button">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+                <div class="text-input-wrapper">
+                    <input type="text" id="user-input" placeholder="Type a command or say something...">
+                    <button id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
